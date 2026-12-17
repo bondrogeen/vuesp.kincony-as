@@ -1,0 +1,99 @@
+{
+  "version": 1,
+  "project": {
+    "name": "vuesp.kincony-as",
+    "board": "esp32-s3",
+    "buildProfile": "standard",
+    "firmwareVersion": "6.10.0",
+    "deviceName": "vuesp.kincony-as",
+    "defaultEnv": "esp32-s3"
+  },
+  "features": {
+    "dashboard": true,
+    "discovery": true,
+    "ethernet": false,
+    "modbus": false,
+    "script": true,
+    "serial": false,
+    "storage": true
+  },
+  "enabledModules": [
+    "dashboard",
+    "discovery",
+    "script",
+    "storage"
+  ],
+  "firmware": {
+    "files": [
+      "src/discovery",
+      "src/runner",
+      "src/storage"
+    ],
+    "srcFilter": "+<*> -<tests/*> -<modbus/*> -<serial/*>"
+  },
+  "web": {
+    "pages": {
+      "gpio": true,
+      "settings": true,
+      "storage": true
+    },
+    "menu": [
+      {
+        "name": "menu.home",
+        "icon": "home",
+        "path": "/"
+      },
+      {
+        "name": "menu.dashboard",
+        "icon": "dashboard",
+        "path": "/dashboard/"
+      },
+      {
+        "name": "menu.script",
+        "icon": "script",
+        "path": "/script/"
+      },
+      {
+        "name": "menu.settings",
+        "icon": "settings",
+        "path": "/device/settings/"
+      },
+      {
+        "name": "menu.fs",
+        "icon": "storage",
+        "path": "/device/storage/"
+      },
+      {
+        "name": "GPIO",
+        "icon": "gpio",
+        "path": "/device/gpio/"
+      }
+    ],
+    "servicePages": [
+      "settings",
+      "storage",
+      "gpio"
+    ],
+    "dashboardCards": [
+      "button",
+      "date",
+      "dimmer",
+      "info",
+      "input",
+      "list",
+      "chart",
+      "palette"
+    ],
+    "locales": [
+      "ru",
+      "en"
+    ],
+    "disabledPages": [],
+    "droppedLocaleSections": [
+      "eth",
+      "modbus",
+      "serial"
+    ]
+  },
+  "warnings": []
+}

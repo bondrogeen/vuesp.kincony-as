@@ -1,0 +1,25 @@
+id: storage
+version: 1
+
+label:
+  ru: SD-карта
+  en: SD card
+
+description:
+  ru: Дополнительная SD-карта. Файловый менеджер LittleFS работает всегда.
+  en: Optional SD card. The LittleFS file manager is always available.
+
+category: integration
+default: true
+removable: true
+
+firmware:
+  files:
+    - src/storage
+  srcFilter:
+    exclude:
+      - storage/*
+
+web:
+  locales:
+    - sd

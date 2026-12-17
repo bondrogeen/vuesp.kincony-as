@@ -1,0 +1,81 @@
+@import 'tailwindcss';
+@import 'vuesp-components/theme.css';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+html.is-iframe,
+html.is-iframe body {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5 {
+    @apply leading-[140%];
+  }
+
+  h1 {
+    @apply text-2xl md:text-3xl font-bold;
+  }
+  h2 {
+    @apply text-xl md:text-2xl font-bold;
+  }
+  h3 {
+    @apply text-lg md:text-xl font-bold;
+  }
+  h4 {
+    @apply text-base md:text-lg font-bold;
+  }
+  h5 {
+    @apply text-sm md:text-base font-bold;
+  }
+}
+
+/*
+ * VSlider внутри строки GPIO: у нативного range на Linux тёмный трек,
+ * который не переключается темой. Строка рисует свой трек и заливку,
+ * поэтому нативный трек скрываем, а бегунок оставляем управляемым.
+ * Без этого правила светлая тема получает чёрную полосу.
+ */
+.gpio-range input[type='range'] {
+  appearance: none;
+  background: transparent;
+}
+
+.gpio-range input[type='range']::-webkit-slider-runnable-track {
+  height: 0.375rem;
+  border: 0;
+  border-radius: 9999px;
+  background: transparent;
+}
+
+.gpio-range input[type='range']::-moz-range-track {
+  height: 0.375rem;
+  border: 0;
+  border-radius: 9999px;
+  background: transparent;
+}
+
+.gpio-range input[type='range']::-webkit-slider-thumb {
+  appearance: none;
+  width: 1rem;
+  height: 1rem;
+  margin-top: -0.3125rem;
+  border: 0;
+  border-radius: 9999px;
+  background: var(--color-cyan-main);
+  box-shadow: var(--shadow-cyan-glow-xs);
+}
+
+.gpio-range input[type='range']::-moz-range-thumb {
+  width: 1rem;
+  height: 1rem;
+  border: 0;
+  border-radius: 9999px;
+  background: var(--color-cyan-main);
+  box-shadow: var(--shadow-cyan-glow-xs);
+}

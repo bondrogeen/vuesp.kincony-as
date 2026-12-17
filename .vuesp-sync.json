@@ -1,0 +1,19 @@
+{
+  "upstream": "github:bondrogeen/vuesp",
+  "paths": [
+    "vue/src",
+    "vue/scripts",
+    "vue/package.json",
+    "vue/vite.config.ts"
+  ],
+  "exclude": [
+    "vue/package.json",
+    "vue/src/generated",
+    "vue/src/stores/WebSocketStore.ts",
+    "vue/index.html",
+    "vue/src/components/service/ServiceAudio.vue",
+    "vue/src/pages/device/[page].vue"
+  ],
+  "ref": "master",
+  "commit": "3ff77dd4bc3b1c3d0953b6a6b7ec1ea5fda76800"
+}

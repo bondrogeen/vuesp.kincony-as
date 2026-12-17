@@ -1,0 +1,239 @@
+# yaml-language-server: $schema=./vuesp.config.schema.json
+# Single user-facing project configuration. Generated files must not be edited.
+# After editing run: cd vue && npm run config
+# For the full build run: cd vue && npm run build
+version: 1
+
+project:
+  name: vuesp.kincony-as
+  # Board selects the default PlatformIO env; use `pio run -e <env>` to override.
+  board: esp32-s3
+  buildProfile: standard
+  # firmwareVersion/deviceName feed the generated [common] section and build flags.
+  firmwareVersion: "6.10.0"
+  deviceName: "vuesp.kincony-as"
+
+features:
+  script: true
+  modbus: false
+  # Real UART2 console; requires hardware.serial pins.
+  serial: false
+  discovery: true
+  dashboard: true
+  # File manager page: LittleFS browser and optional SD card.
+  storage: true
+  # Wired network. Enable only on ESP32 boards with an RMII PHY.
+  ethernet: false
+
+hardware:
+  # Pin overrides are applied before saved ConfigStore ports; saved settings win.
+  pins: []
+  # Maximum number of independent OneWire buses (one per ONEWIRE GPIO).
+  oneWireBuses: 1
+
+storage:
+  # Show the LittleFS card in the file manager.
+  fs: true
+  # KinCony AS official examples (AS-SD, AS-mp3) microSD SPI pins: CS13, SCK11, MOSI12, MISO10.
+  sd:
+    enabled: true
+    bus: spi
+    cs: 13
+    frequency: 4000
+
+network:
+  wifi:
+    dhcp: true
+    ip: 192.168.1.12
+    subnet: 255.255.255.0
+    gateway: 192.168.1.1
+    dns: 8.8.8.8
+    ssid: ""
+    password: ""
+  ethernet:
+    # Defaults for Settings; applied only when features.ethernet is enabled.
+    enabled: true
+    dhcp: true
+    ip: 192.168.1.13
+    subnet: 255.255.255.0
+    gateway: 192.168.1.1
+    dns: 8.8.8.8
+  auth:
+    enabled: true
+    login: admin
+    password: admin
+  discovery:
+    enabled: true
+    interval: 5
+    port: 12345
+
+logging:
+  # 0 silent, 1 errors/boot, 2 events and script lifecycle, 3 per-port debug
+  level: 3
+
+script:
+  maxCodeBytes: 512
+  cacheSlots: 6
+  maxSavedScripts: 15
+  maxScripts: 15
+  maxContexts: 15
+  stackSize: 64
+  scratchBytes: 256
+  maxCallDepth: 4
+  vars:
+    u: 10
+    i: 10
+    f: 5
+    s: 2
+    a: 5
+    p: 40
+    e: 4
+    c: 4
+  maxStringLen: 32
+  maxArrayLen: 64
+  maxPwmValue: 255
+  maxExternalFunctions: 16
+  maxFunctionParams: 5
+  maxCallParams: 4
+  maxEventParams: 4
+  varPoolBytes: 3072
+  instrPerTick: 32
+  usPerTick: 300
+  updateBudgetUs: 3000
+  events:
+    - id: 1
+      name: btn
+      args: [gpio, value]
+      description: button edge
+    - id: 2
+      name: btn_c
+      args: [gpio, value, count]
+      description: button click
+    - id: 3
+      name: btn_l
+      args: [gpio, value]
+      description: button long press
+    - id: 4
+      name: btn_r
+      args: [gpio, value]
+      description: button hold repeat
+    - id: 5
+      name: ir
+      args: [code]
+      description: NEC IR code
+    - id: 6
+      name: time
+      args: [hours, minutes]
+      description: uptime clock
+    - id: 7
+      name: record_done
+      args: [ok]
+      description: recording finished
+    - id: 8
+      name: play_done
+      args: [ok]
+      description: playback finished
+    - id: 10
+      name: udp
+      args: [peer, type, size]
+      description: UDP packet
+  functions:
+    - id: 1
+      name: fade
+      minArgs: 3
+      maxArgs: 3
+      ret: int
+      description: PWM fade
+    - id: 2
+      name: udp
+      minArgs: 2
+      maxArgs: 2
+      ret: int
+      description: send UDP data
+    - id: 3
+      name: beep
+      minArgs: 1
+      maxArgs: 2
+      ret: int
+      description: speaker tone frequency and duration
+    - id: 4
+      name: micLevel
+      minArgs: 0
+      maxArgs: 0
+      ret: uint
+      description: microphone level 0..100
+    - id: 5
+      name: irCode
+      minArgs: 0
+      maxArgs: 0
+      ret: uint
+      description: last NEC IR code
+    - id: 6
+      name: rgb
+      minArgs: 2
+      maxArgs: 4
+      ret: int
+      description: set RGB strip color
+    - id: 8
+      name: udpData
+      minArgs: 1
+      maxArgs: 1
+      ret: any
+      description: read UDP payload
+    - id: 9
+      name: play
+      minArgs: 1
+      maxArgs: 2
+      ret: int
+      description: play WAV/MP3 file from storage
+    - id: 10
+      name: playStop
+      minArgs: 0
+      maxArgs: 0
+      ret: int
+      description: stop WAV playback
+    - id: 11
+      name: record
+      minArgs: 0
+      maxArgs: 2
+      ret: int
+      description: start WAV recording
+    - id: 12
+      name: recordStop
+      minArgs: 0
+      maxArgs: 0
+      ret: int
+      description: stop WAV recording
+    - id: 14
+      name: ds
+      minArgs: 1
+      maxArgs: 1
+      ret: float
+      description: Dallas temperature
+    - id: 15
+      name: dsCount
+      minArgs: 0
+      maxArgs: 0
+      ret: uint
+      description: Dallas sensor count
+
+web:
+  menu:
+    auto: true
+  pages:
+    gpio: true
+    settings: true
+    storage: true
+  dashboard:
+    cards:
+      - button
+      - date
+      - dimmer
+      - info
+      - input
+      - list
+      - chart
+      - palette
+  locales:
+    - ru
+    - en

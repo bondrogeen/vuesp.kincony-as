@@ -1,0 +1,106 @@
+[
+  {
+    "label": "udp",
+    "type": "func",
+    "insert": "udp(${0}, ${1})",
+    "detail": "udp(peer:number, value:string | number | array) => ok:number",
+    "description": "Send UDP data."
+  },
+  {
+    "label": "udp",
+    "type": "event",
+    "detail": "UDP packet from a peer<br>$e0=peer:number<br>$e1=type:number (0 text, 1 int, 2 uint, 3 float, 4 bytes)<br>$e2=size:number"
+  },
+  {
+    "label": "ds",
+    "type": "func",
+    "insert": "ds(${0})",
+    "detail": "ds(id:string | number) => temperature:float",
+    "description": "Dallas temperature."
+  },
+  {
+    "label": "dsCount",
+    "type": "func",
+    "insert": "dsCount()",
+    "detail": "dsCount() => count:uint",
+    "description": "Dallas sensor count."
+  },
+  {
+    "label": "udpData",
+    "type": "func",
+    "insert": "udpData(${0})",
+    "detail": "udpData(type:number) => any",
+    "description": "Read UDP payload."
+  },
+  {
+    "label": "beep",
+    "type": "func",
+    "insert": "beep(${0}, ${1})",
+    "detail": "beep(frequency:number, duration?:number) => ok:number",
+    "description": "Play a tone on the I2S speaker (100..10000 Hz, 20..5000 ms, default 150 ms)."
+  },
+  {
+    "label": "micLevel",
+    "type": "func",
+    "insert": "micLevel()",
+    "detail": "micLevel() => level:uint",
+    "description": "Read the INMP441 microphone level 0..100."
+  },
+  {
+    "label": "irCode",
+    "type": "func",
+    "insert": "irCode()",
+    "detail": "irCode() => code:uint",
+    "description": "Return the last received NEC IR raw 32-bit code."
+  },
+  {
+    "label": "rgb",
+    "type": "func",
+    "insert": "rgb(${0}, ${1})",
+    "detail": "rgb(strip:number, color:string) => ok:number<br>rgb(strip:number, r:number, g:number, b:number) => ok:number<br>rgb(strip:number, '') turns the strip off",
+    "description": "Set RGB strip color: strip 0 bottom, 1 top, -1/3/255 all; empty color string turns the strip off."
+  },
+  {
+    "label": "ir",
+    "type": "event",
+    "detail": "NEC IR frame received<br>$e0=code:number (raw 32-bit, signed int32 bit pattern)"
+  },
+  {
+    "label": "play",
+    "type": "func",
+    "insert": "play(${0}, ${1})",
+    "detail": "play(file:string, loop?:number) => ok:number",
+    "description": "Play a WAV/MP3 file from LittleFS or SD (sd: prefix for SD)."
+  },
+  {
+    "label": "playStop",
+    "type": "func",
+    "insert": "playStop()",
+    "detail": "playStop() => ok:number",
+    "description": "Stop WAV playback."
+  },
+  {
+    "label": "record",
+    "type": "func",
+    "insert": "record(${0}, ${1})",
+    "detail": "record(file:string, seconds?:number) => ok:number<br>record(seconds?:number) => ok:number",
+    "description": "Start WAV recording from the microphone (16 kHz mono, 1..600 s)."
+  },
+  {
+    "label": "recordStop",
+    "type": "func",
+    "insert": "recordStop()",
+    "detail": "recordStop() => ok:number",
+    "description": "Stop WAV recording."
+  },
+  {
+    "label": "record_done",
+    "type": "event",
+    "detail": "Recording finished<br>$e0=ok:number (1 stopped or limit, 0 error)"
+  },
+  {
+    "label": "play_done",
+    "type": "event",
+    "detail": "Playback finished<br>$e0=ok:number (1 natural end, 0 stopped or error)"
+  }
+]
