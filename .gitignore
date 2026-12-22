@@ -21,7 +21,8 @@ dist/
 # Firmware builds
 /firmware/*.bin
 /firmware/*.elf
-/data/
+/data/*
+!/data/audio/
 
 # Local architecture notes, not distributed with the firmware
 /docs/
