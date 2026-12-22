@@ -3,24 +3,34 @@
   "version": 1,
   "repository": "https://github.com/bondrogeen/vuesp.kincony-as",
   "name": "vuesp.kincony-as",
-  "summary": "KinCony AS: ESP32-S3 voice-assistant board with INMP441 I2S microphone, MAX98357A speaker, WS2812B LEDs, NEC IR, microSD and a local Vuesp web interface.",
-  "description": "## Vuesp KinCony AS\n\nПрошивка ESP32-S3 для платы KinCony AS (ESP32-S3-WROOM-1U N16R8, 16 МБ flash, 8 МБ octal PSRAM): I2S-микрофон INMP441, I2S-усилитель MAX98357A, microSD, WS2812B (1 вертикальный и 3 нижних), ИК-приёмник HS0038 и 13 свободных GPIO.\n\nАудио: запись WAV PCM 16-bit mono 16 кГц и воспроизведение WAV PCM (моно/стерео, 8/16 бит, 8..96 кГц) и MP3 (MPEG-1/2/2.5 Layer III, 8..48 кГц, потоковый декодер minimp3) с повтором на главной странице `/`, через HTTP API `/api/audio*` и функции ScriptRunner `play`, `playStop`, `record`, `recordStop`, события `record_done`/`play_done`; также `beep` и `micLevel`. Остальные функции: `irCode`, `rgb` (выключение пустой строкой `''`, например `rgb(-1, '')`), событие `ir(code)`; на dashboard есть плитки микрофона, beep, IR, палитры `rgb.bottom`/`rgb.top` и 13 GPIO. SD-карта и LittleFS доступны через модуль storage и страницу `/device/storage/`. Проект включает стандартные возможности Vuesp: HTTP API под `/api`, WebSocket, настройку Wi-Fi, dashboard, GPIO, discovery, файловый менеджер и OTA.\n\nГотовый голосовой ассистент (STT/TTS, wake word), сетевое потоковое аудио, Opus/AAC/OGG/FLAC и декодирование 433 МГц в прошивку не входят; IR поддерживает только приём NEC.",
-  "descriptionEn": "## Vuesp KinCony AS\n\nESP32-S3 firmware for the KinCony AS board (ESP32-S3-WROOM-1U N16R8, 16 MB flash, 8 MB octal PSRAM): INMP441 I2S microphone, MAX98357A I2S amplifier, microSD, WS2812B LEDs (1 vertical and 3 bottom), HS0038 IR receiver and 13 free GPIOs.\n\nAudio: WAV PCM 16-bit mono 16 kHz recording and WAV PCM (mono/stereo, 8/16-bit, 8..96 kHz) plus MP3 (MPEG-1/2/2.5 Layer III, 8..48 kHz, streaming minimp3 decoder) playback with loop on the home page `/`, via `/api/audio*` HTTP endpoints and ScriptRunner functions `play`, `playStop`, `record`, `recordStop` with `record_done`/`play_done` events; plus `beep` and `micLevel`. Other features: `irCode`, `rgb` (turn off with an empty string `''`, e.g. `rgb(-1, '')`), the `ir(code)` event; the dashboard contains microphone, beep, IR tiles, `rgb.bottom`/`rgb.top` palettes and 13 GPIO buttons. The SD card and LittleFS are available through the storage module and `/device/storage/`. The project includes the standard Vuesp features: `/api` HTTP endpoints, WebSocket, Wi-Fi setup, dashboard, GPIO, discovery, file manager and OTA.\n\nA full voice assistant (STT/TTS, wake word), network audio streaming, Opus/AAC/OGG/FLAC and 433 MHz decoding are not part of the firmware; IR supports NEC reception only.",
+  "summary": "KinCony AS — плата ESP32-S3 с микрофоном INMP441, усилителем MAX98357A, записью WAV и плеером MP3, RGB WS2812B, NEC ИК и 13 GPIO. Прошивка Vuesp 6.10.0.",
+  "description": "## KinCony AS — ESP32-S3 аудио и голосовой ассистент\n\n**KinCony AS** — плата на ESP32-S3-WROOM-1U N16R8 (16 МБ flash, 8 МБ octal PSRAM) в корпусе-колонке 118×70×70 мм: I2S-микрофон INMP441, усилитель MAX98357A до 3.2 Вт, microSD (внутренний слот), светодиоды WS2812B (1 верхний и 3 нижних), ИК-приёмник HS0038 (NEC), 13 свободных GPIO, Wi-Fi/BLE и USB-Mini.\n\nПрошивка **Vuesp 6.10.0** предоставляет локальный веб-интерфейс: запись WAV PCM 16-bit mono 16 кГц, воспроизведение WAV/MP3 с повтором, регулировка громкости и усиления микрофона, RGB-подсветка, приём NEC-кодов, Dashboard, файловый менеджер LittleFS/SD, ScriptRunner, discovery и OTA. Облако и аккаунты не нужны.\n\nПрошивка не содержит STT/TTS, wake word и мост в Home Assistant: для полноценного голосового ассистента плата аппаратно совместима со стеками Home Assistant и ESPHome. Подробная документация, распиновка и API — в `DOCS.md` репозитория.",
+  "descriptionEn": "## KinCony AS — ESP32-S3 audio and voice-assistant board\n\n**KinCony AS** is an ESP32-S3-WROOM-1U N16R8 board (16 MB flash, 8 MB octal PSRAM) in a 118×70×70 mm speaker-style case: INMP441 I2S microphone, MAX98357A amplifier up to 3.2 W, microSD (internal slot), WS2812B LEDs (1 top and 3 bottom), HS0038 IR receiver (NEC), 13 free GPIOs, Wi-Fi/BLE and USB-Mini.\n\n**Vuesp 6.10.0** firmware provides a local web UI: WAV PCM 16-bit mono 16 kHz recording, WAV/MP3 playback with loop, volume and microphone gain control, RGB lighting, NEC IR reception, Dashboard, LittleFS/SD file manager, ScriptRunner, discovery and OTA. No cloud or accounts are required.\n\nThe firmware does not include STT/TTS, wake word or a Home Assistant bridge: for a full voice assistant the board is hardware-compatible with Home Assistant and ESPHome stacks. See `DOCS.md` in the repository for full documentation, pinout and API.",
   "screenshots": [],
   "platforms": [
     "ESP32-S3"
   ],
   "tags": [
     "esp32-s3",
-    "voice",
+    "esp32",
+    "kincony",
     "audio",
+    "voice",
+    "voice-assistant",
     "i2s",
     "inmp441",
     "max98357a",
-    "ir",
+    "wav",
+    "mp3",
     "ws2812b",
+    "rgb",
+    "led",
+    "ir",
     "sd",
-    "kincony"
+    "microsd",
+    "home-assistant",
+    "esphome",
+    "smart-home"
   ],
   "firmware": {
     "version": "6.10.0",
@@ -30,11 +40,5 @@
     "docs": "https://github.com/bondrogeen/vuesp.kincony-as/blob/master/DOCS.md"
   },
   "license": "MIT",
-  "createdWith": "vuesp-create@2.1.0",
-  "createdAt": "2026-12-15T18:17:55.029Z",
-  "template": {
-    "source": "github:bondrogeen/vuesp",
-    "ref": "master",
-    "commit": "3ff77dd4bc3b1c3d0953b6a6b7ec1ea5fda76800"
-  }
+  "ownerVerify": "vuesp-verify-faf22f8c7a7f6aa4d1bbe87ec9301d9e"
 }
